@@ -1,10 +1,7 @@
 package org.example.domain.shared;
 
-import jakarta.persistence.MappedSuperclass;
-
 import java.io.Serializable;
 
-@MappedSuperclass
 public abstract class AbstractEntity {
     public abstract Serializable getId();
 

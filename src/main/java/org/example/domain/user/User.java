@@ -1,43 +1,24 @@
 package org.example.domain.user;
 
-import jakarta.persistence.*;
 import org.example.domain.shared.AbstractEntity;
-import org.example.domain.shared.Timestampable;
-import org.example.domain.shared.Timestamps;
 
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
-@Entity
-@Table(name = "app_user")
-public class User extends AbstractEntity implements Timestampable
+public class User extends AbstractEntity
 {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Uuid uuid;
 
-    @Column(unique = true, nullable = false)
     private Email email;
 
-    @Column(nullable = false)
     private Password password;
 
-    @ElementCollection(fetch = FetchType.EAGER)
-    @Enumerated(EnumType.STRING)
-    @CollectionTable(
-            name = "user_role",
-            joinColumns = @JoinColumn(name = "user_id")
-    )
-    @Column(name = "role", nullable = false)
     private Set<Role> roles = new HashSet<>();
 
-    @Embedded
-    private Timestamps timestamps = new Timestamps();
+    private Instant registeredAt;
 
-    @Override
-    public Timestamps getTimestamps() {
-        return timestamps;
-    }
+    private Instant modifiedAt;
 
     protected User() {}
 
@@ -47,9 +28,9 @@ public class User extends AbstractEntity implements Timestampable
         this.roles.add(Role.USER);
     }
 
-    public Long getId() {
-        return id;
-    }
+    public Uuid getId() { return uuid; }
+
+    public void setId(Uuid uuid) { this.uuid = uuid; }
 
     public Email getEmail() {
         return email;
